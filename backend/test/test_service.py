@@ -1,5 +1,8 @@
-from app.services.llm_service import analyze_complaint
+from backend.app.services.llm_service import analyze_complaint
 
-result=analyze_complaint("No electricity for 4 months")
+def test_analyze_complaint():
+    result=analyze_complaint("No electricity for 4 months")
+    print(result)
 
-print(result)
+if __name__=="__main__":
+    test_analyze_complaint()
