@@ -1,34 +1,34 @@
 import ollama
 import json 
+from backend.app.schemas.complaint import ComplaintAnalysis
 
-def analyze_complaint(complaint:str)->str:
+def analyze_complaint(complaint: str):
 
-    response=ollama.chat(
+    response = ollama.chat(
         model="qwen:4b",
         format="json",
         messages=[
             {
                 "role": "system",
                 "content": """
-                You are CivicBridge AI, a citizen grievance
-                classification assistant.
+                You are CivicBridge AI.
 
-                Analyze the citizen's complaint and return JSON
-                with exactly these fields:
+                Analyze the citizen's grievance.
 
-                {
-                    "category": "complaint category",
-                    "summary": "short explanation of the issue",
-                    "urgency": "Low, Medium, or High",
-                    "suggested_department": "provisional department suggestion"
-                }
+                Return a JSON object with these fields:
+                - category
+                - summary
+                - urgency
+                - suggested_department
 
                 Allowed categories:
                 Electricity, Water, Pension, Roads,
                 Sanitation, Ration, Other.
 
+                Urgency must be Low, Medium, or High.
+
                 Do not invent government rules.
-                If the department is unclear, return "Unknown".
+                If the department is unclear, use Unknown.
                 Return only valid JSON.
                 """
             },
@@ -38,5 +38,10 @@ def analyze_complaint(complaint:str)->str:
             }
         ]
     )
-    result=json.loads(response.message.content)
-    return result
+
+    # Using the ComplaintAnalysis we can determine the type of complaint
+    analysis = ComplaintAnalysis.model_validate_json(
+        response.message.content
+    )
+
+    return analysis.model_dump()
