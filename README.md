@@ -36,5 +36,5 @@ required documents, and generate grievance applications.
 - Docker
 
 ## Project Status
-
-Under Development.
+- Command to Activate the Virtual Environment: source .venv/bin/activate
+- Command to start the backend: python -m uvicorn backend.app.main:app --reload

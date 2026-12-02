@@ -16,9 +16,24 @@ def home():
     return {"message":"Welcome to CivicBridge AI"}
 
 @app.post("/analyze")
-def analyze(request:ComplaintRequest):
-    result=analyze_complaint(request.complaint)
-    return {
-        "complaint":request.complaint,
-        "analysis":result
-    }
+def analyze(request: ComplaintRequest):
+
+    try:
+        result = analyze_complaint(request.complaint)
+
+        return {
+            "complaint": request.complaint,
+            "analysis": result
+        }
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=502,
+            detail=str(error)
+        )
+
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="AI service is currently unavailable."
+        )
