@@ -36,5 +36,6 @@ required documents, and generate grievance applications.
 - Docker
 
 ## Project Status
+- Command for pytest: python -m pytest backend/test/test_schema.py -v
 - Command to Activate the Virtual Environment: source .venv/bin/activate
 - Command to start the backend: python -m uvicorn backend.app.main:app --reload
