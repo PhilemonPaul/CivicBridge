@@ -27,6 +27,7 @@ required documents, and generate grievance applications.
 
 - Python
 - Ollama
+- Qwen Model
 - FastAPI
 - LangChain
 - LangGraph
