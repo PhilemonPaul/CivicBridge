@@ -7,7 +7,7 @@ class ComplaintAnalysis(BaseModel):
         "Electricity",
         "Water",
         "Pension",
-        "Roads",
+        "Road & Traffic",
         "Sanitation",
         "Ration",
         "Other"
